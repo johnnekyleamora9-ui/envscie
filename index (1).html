@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WildWatch | Wildlife Observation Database</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <!-- Sidebar navigation -->
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard">
+          <img src="assets/wildwatch-logo.webp" alt="WildWatch wildlife emblem" />
+          <span>
+            WildWatch
+            <small>GLOBAL OBSERVATION DATABASE</small>
+          </span>
+        </a>
+        <div class="nav-label">MENU</div>
+        <nav>
+          <a href="#dashboard" data-page="dashboard" class="active">
+            <b>⌂</b>
+            Dashboard
+          </a>
+          <a href="#sightings" data-page="sightings">
+            <b>◉</b>
+            Wildlife sightings
+          </a>
+          <a href="#species" data-page="species">
+            <b>❖</b>
+            Species database
+          </a>
+          <a href="#locations" data-page="locations">
+            <b>⌖</b>
+            Locations
+          </a>
+          <a href="#statistics" data-page="statistics">
+            <b>▥</b>
+            Statistics
+          </a>
+        </nav>
+        <a class="add-link" href="#submit">＋ Submit an observation</a>
+        <div class="side-note">
+          <span class="online-dot"></span>
+          Local database ready
+          <p>
+            Observe responsibly.
+            <br />
+            Protect biodiversity.
+          </p>
+        </div>
+      </aside>
+      <main>
+        <!-- Top bar -->
+        <header class="topbar">
+          <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="crumb">
+            WildWatch
+            <span>/</span>
+            <strong id="currentPage">Dashboard</strong>
+          </div>
+          <div class="top-actions">
+            <label class="global-search">
+              ⌕
+              <input id="globalSearch" placeholder="Search sightings or species…" />
+            </label>
+            <span class="global-badge">🌐 Worldwide</span>
+          </div>
+        </header>
+        <div class="content">
+          <!-- Dashboard -->
+          <section class="page active" id="dashboard">
+            <div class="hero">
+              <div>
+                <p class="eyebrow">WORLDWIDE WILDLIFE OBSERVATIONS</p>
+                <h1>Discover. Observe. Protect.</h1>
+                <p>Explore wildlife records shared by observers around the world.</p>
+                <a class="btn primary" href="#submit">＋ Record a sighting</a>
+              </div>
+              <img src="assets/wildwatch-logo.webp" alt="WildWatch logo" class="hero-logo" />
+            </div>
+            <div class="stats" id="dashStats"></div>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-title">
+                  <div>
+                    <p class="eyebrow">FIELD ACTIVITY</p>
+                    <h2>Recent observations</h2>
+                  </div>
+                  <a href="#sightings">View all →</a>
+                </div>
+                <div id="recent" class="record-list"></div>
+              </article>
+              <article class="card">
+                <div class="card-title">
+                  <div>
+                    <p class="eyebrow">GLOBAL COVERAGE</p>
+                    <h2>Records by region</h2>
+                  </div>
+                </div>
+                <div id="regionBars"></div>
+              </article>
+            </div>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-title">
+                  <div>
+                    <p class="eyebrow">SPECIES CATALOG</p>
+                    <h2>Featured wildlife</h2>
+                  </div>
+                  <a href="#species">Explore species →</a>
+                </div>
+                <div id="featured" class="featured-grid"></div>
+              </article>
+              <article class="card tip">
+                <div class="tip-icon">✦</div>
+                <h2>Be a responsible observer</h2>
+                <p>
+                  Keep a safe distance, avoid disturbing habitats, and never share sensitive nest or
+                  den coordinates publicly.
+                </p>
+                <a href="#submit">Submit a responsible observation →</a>
+              </article>
+            </div>
+          </section>
+
+          <!-- Wildlife sightings -->
+          <section class="page" id="sightings">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow">GLOBAL RECORDS</p>
+                <h1>Wildlife sightings</h1>
+                <p>Browse observation records from around the world.</p>
+              </div>
+              <a class="btn primary" href="#submit">＋ Add sighting</a>
+            </div>
+            <article class="card">
+              <div class="filters">
+                <input id="sSearch" placeholder="Search species, observer, or location" />
+                <input id="cFilter" placeholder="Country filter" />
+                <button class="btn secondary" id="reset">Reset</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>SPECIES</th>
+                      <th>LOCATION</th>
+                      <th>COUNTRY</th>
+                      <th>DATE</th>
+                      <th>OBSERVER</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+              <p class="muted" id="rowCount"></p>
+            </article>
+          </section>
+
+          <!-- Species database -->
+          <section class="page" id="species">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow">WILDLIFE CATALOG</p>
+                <h1>Species database</h1>
+                <p>Explore common names, scientific names, habitats, and conservation status.</p>
+              </div>
+              <span class="pill" id="speciesCount"></span>
+            </div>
+            <article class="card search-card">
+              <input id="spSearch" placeholder="Search by species, habitat, or region…" />
+            </article>
+            <div id="speciesGrid" class="species-grid"></div>
+          </section>
+
+          <!-- Locations -->
+          <section class="page" id="locations">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow">GEOGRAPHIC RECORDS</p>
+                <h1>Observation locations</h1>
+                <p>
+                  Browse countries and field sites where wildlife observations have been recorded.
+                </p>
+              </div>
+            </div>
+            <div id="locationGrid" class="location-grid"></div>
+            <p class="muted note">
+              Location records are displayed as a simple list, grouped by country.
+            </p>
+          </section>
+
+          <!-- Statistics -->
+          <section class="page" id="statistics">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow">DATA & INSIGHTS</p>
+                <h1>Observation statistics</h1>
+                <p>Quick summaries based on records saved in this browser.</p>
+              </div>
+            </div>
+            <div class="stats" id="statStats"></div>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-title"><h2>Observations by region</h2></div>
+                <div id="statRegions"></div>
+              </article>
+              <article class="card">
+                <div class="card-title"><h2>Most observed species</h2></div>
+                <div id="topSpecies"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Submit an observation -->
+          <section class="page" id="submit">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow">CITIZEN SCIENCE</p>
+                <h1>Submit a wildlife sighting</h1>
+                <p>
+                  Every careful observation can contribute to a better understanding of wildlife.
+                </p>
+              </div>
+            </div>
+            <div class="grid form-layout">
+              <article class="card form-card">
+                <form id="sightingForm">
+                  <div class="form-grid">
+                    <label>
+                      Species
+                      <i>*</i>
+                      <select name="species" id="speciesSelect" required>
+                        <option value="">Select a species</option>
+                      </select>
+                    </label>
+                    <label>
+                      Country / territory
+                      <i>*</i>
+                      <input name="country" placeholder="e.g. Philippines" required />
+                    </label>
+                    <label class="wide">
+                      Specific location
+                      <i>*</i>
+                      <input name="location" placeholder="Park, reserve, city, or area" required />
+                    </label>
+                    <label>
+                      Date observed
+                      <i>*</i>
+                      <input type="date" name="date" id="dateInput" required />
+                    </label>
+                    <label>
+                      Observer name
+                      <i>*</i>
+                      <input name="observer" placeholder="Your name or group" required />
+                    </label>
+                    <label class="wide">
+                      Observation notes
+                      <textarea
+                        name="description"
+                        rows="4"
+                        placeholder="Describe what you saw, behavior, habitat, or evidence…"
+                      ></textarea>
+                    </label>
+                  </div>
+                  <p class="help">
+                    Fields marked * are required. Do not approach, feed, chase, or handle wild
+                    animals.
+                  </p>
+                  <button class="btn primary" type="submit">Save observation →</button>
+                  <p id="message" aria-live="polite"></p>
+                </form>
+              </article>
+              <aside class="card guidance">
+                <div class="guide-icon">✧</div>
+                <h2>Before you submit</h2>
+                <ul>
+                  <li>Keep a respectful distance from wildlife.</li>
+                  <li>Record the correct date and location.</li>
+                  <li>Do not disturb nests, dens, or habitats.</li>
+                  <li>Keep sensitive wildlife locations private.</li>
+                  <li>Submit only observations you can reasonably verify.</li>
+                </ul>
+              </aside>
+            </div>
+          </section>
+          <footer>
+            WildWatch · Worldwide Wildlife Observation Database
+            <span>Direct HTML edition · Records stored on this device</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
